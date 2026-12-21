@@ -2,7 +2,7 @@
 
 Extension SDK and isolation for [Atto Studio](https://github.com/atto-studio).
 
-> Status: local hardened scaffold of the extension manifest, permission and lifecycle model, with a deterministic mock runtime. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened scaffold of the extension manifest, permission and lifecycle model, with a deterministic mock runtime. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -35,14 +35,14 @@ cargo test --all-targets --all-features
 | Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
 | Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (12 (3 manifest/version tests in the library target plus 9 in `tests/extensions.rs`) passed, 0 failed) |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699884413 passed for revision `b117a9b40933b68ce794fe8609b7404e086780fd`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - Real WebAssembly execution is not implemented; the runtime is a deterministic mock interpreter, not a Wasm engine.
 - No extension marketplace, signing registry or desktop extension UI integration is included.
-- Linux/Windows execution and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows execution is NOT_EXECUTED.
 
 
 ## Scope and ownership
