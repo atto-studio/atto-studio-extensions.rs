@@ -1,0 +1,9 @@
+[package]
+name = "atto-studio-extensionsrs-contract"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "README contract tests for atto-studio-extensions.rs."
+
+[workspace]
+resolver = "2"
