@@ -1,0 +1,27 @@
+// Illustrative sketch for atto-studio-extensions.rs: how a studio
+// extension hook could be declared in Atto. Design goal, not yet
+// executable.
+
+define pub module extensions as
+
+  define enum HookPoint as
+    OnPatchProposed
+    OnPatchApplied
+    OnSessionCancelled
+  end
+
+  // An extension registration: a hook point, a registration order,
+  // and the callback it installs. The host invokes registered
+  // callbacks in registration order.
+  define class Extension as
+    string name: ""
+    int order: 0
+    HookPoint hook: HookPoint.OnPatchProposed
+  end
+
+  pub fnc fires_first(Extension a, Extension b) -> bool ::
+    // Lower registration order fires first.
+    return a.order <= b.order
+  end
+
+end
