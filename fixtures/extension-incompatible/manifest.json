@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "atto.demo",
+  "version": "0.1.0",
+  "api_version": "2.0",
+  "entry": "extension.wasm",
+  "permissions": [
+    {
+      "kind": "fs_read",
+      "path_glob": "**/*.atto"
+    },
+    {
+      "kind": "fs_write",
+      "path_glob": "out/*"
+    },
+    {
+      "kind": "ui_notify"
+    }
+  ],
+  "commands": [
+    {
+      "id": "demo.hello",
+      "title": "Hello from demo extension"
+    }
+  ],
+  "languages": [
+    {
+      "id": "atto",
+      "extensions": [
+        ".atto"
+      ]
+    }
+  ],
+  "limits": {
+    "max_memory_bytes": 1048576,
+    "max_exec_steps": 10000
+  }
+}

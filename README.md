@@ -2,7 +2,48 @@
 
 Extension SDK and isolation for [Atto Studio](https://github.com/atto-studio).
 
-> Status: documentation/bootstrap only. All capabilities and tests below are proposed requirements, not verified implementations. No release or build instructions exist yet.
+> Status: local hardened scaffold of the extension manifest, permission and lifecycle model, with a deterministic mock runtime. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
+
+## Implementation status
+
+- Versioned extension manifests with strict ids, versions, entry paths, host-call declarations, command/language contributions and resource limits.
+- Package identity is SHA-256 over manifest and module bytes.
+- Declared host calls are requests only; execution requires both a manifest declaration and an explicit `HostPolicy` grant; workspace filesystem access is confined to the canonical policy root.
+- Deterministic `MockRuntime` models Wasm header checks, memory/step caps and lifecycle ordering; workspace file calls are policy-checked.
+
+## Build and test
+
+Use a current stable Rust toolchain (verified with rustc/cargo 1.98.0):
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+```
+
+## Verification record
+
+- Date: 2026-12-20
+- Platform: macOS 26.6.2 arm64 (Apple Silicon)
+- Toolchain: rustc 1.98.0 (88d9e12ae 2026-08-18), cargo 1.98.0 (797e8a9bc 2026-08-05)
+- Implementation revision: `26620deb353eb72edc99ad6a3070517a756fe5fa` (this README status update is the following documentation-only commit)
+- Source audit: no `LICENSE` file added (licensing pending); `#![forbid(unsafe_code)]`; crate lints deny `clippy::all` and `missing_docs`; shell-interpolation greps clean; production source outside test modules has no `unwrap`/`expect`; the source grep counts 2 matches, all inside inline `#[cfg(test)]` test code.
+- Evidence labels: `VERIFIED` = command executed locally with the stated outcome; `FAILED` = executed and failed (none at final verification); `NOT_EXECUTED` = not run or not available.
+
+| Check | Outcome |
+| --- | --- |
+| Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
+| Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
+| Tests: `cargo test --all-targets --all-features` | VERIFIED (12 (3 manifest/version tests in the library target plus 9 in `tests/extensions.rs`) passed, 0 failed) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699884413 passed for revision `b117a9b40933b68ce794fe8609b7404e086780fd`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
+
+## Known limitations and non-claims
+
+- Real WebAssembly execution is not implemented; the runtime is a deterministic mock interpreter, not a Wasm engine.
+- No extension marketplace, signing registry or desktop extension UI integration is included.
+- Linux CI passed on GitHub Actions; Windows execution is NOT_EXECUTED.
+
 
 ## Scope and ownership
 
